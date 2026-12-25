@@ -1,0 +1,151 @@
+.section {
+  padding: 14px 16px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.monthLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.navBtn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 3px 9px;
+  transition: all 0.15s;
+}
+
+.navBtn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Out of flow so the arrows and month label don't shift when it appears */
+.navRight {
+  position: relative;
+}
+
+.todayBtn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% + 6px);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 8px;
+  transition: all 0.15s;
+}
+
+.todayBtn:hover {
+  background: var(--accent-glow);
+}
+
+.dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.dow span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+  padding: 2px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  animation: fadeIn 0.2s ease;
+}
+
+.empty {
+  aspect-ratio: 1;
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1.5px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+  color: var(--text-muted);
+}
+
+.inactive {
+  color: var(--text-dim);
+}
+
+.future {
+  color: var(--text-dim);
+  opacity: 0.4;
+}
+
+.hasSubs {
+  background: var(--green-dim);
+  border-color: rgba(0, 184, 163, 0.3);
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hasSubs:hover {
+  background: rgba(0, 184, 163, 0.25);
+  border-color: var(--green);
+  transform: scale(1.08);
+  z-index: 1;
+}
+
+.isToday {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.isToday.hasSubs {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.isToday.hasSubs:hover {
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.multiDot {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
